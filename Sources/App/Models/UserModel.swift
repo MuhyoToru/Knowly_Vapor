@@ -24,14 +24,14 @@ final class User: Model, @unchecked Sendable {
     var password: String
     
     @Field(key: "is_deleted")
-    var isDeleted: Bool
+    var isDeleted: Bool?
     
     @Field(key: "date_creation_account")
-    var dateCreationAccount: Date
+    var dateCreationAccount: Date?
 
     init() { }
 
-    init(id: UUID? = nil, username: String, email: String, password: String, isDeleted: Bool, dateCreationAccount: Date) {
+    init(id: UUID? = nil, username: String, email: String, password: String, isDeleted: Bool? = false, dateCreationAccount: Date? = Date.now) {
         self.id = id
         self.username = username
         self.email = email
@@ -45,6 +45,6 @@ final class User: Model, @unchecked Sendable {
 //            id: self.id,
 //            title: self.$title.value
 //        )
-        return UserDTO(id: self.id, username: self.username, email: self.email, dateCreationAccount: self.dateCreationAccount, questionFavorites: [])
+        return UserDTO(id: self.id, username: self.username, email: self.email, dateCreationAccount: self.dateCreationAccount ?? Date.now, questionFavorites: [])
     }
 }
