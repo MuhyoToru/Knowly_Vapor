@@ -28,11 +28,20 @@ final class Question: Model, @unchecked Sendable {
     
     @Field(key: "is_shared")
     var isShared: Bool
+    
+//    @Field(key: "id_user")
+//    var idUser: UUID
+//    
+//    @Field(key: "id_question_difficulty")
+//    var idQuestionDifficulty: UUID
+//    
+//    @Field(key: "id_question_theme")
+//    var idQuestionTheme: UUID
 
     init() { }
 
     init(id: UUID? = nil, statement: String, response: String, creationDate: Date? = nil, isDeleted: Bool, isShared: Bool) {
-        self.id = id
+        self.id = id ?? UUID()
         self.statement = statement
         self.response = response
         self.creationDate = creationDate
@@ -41,10 +50,6 @@ final class Question: Model, @unchecked Sendable {
     }
     
     func toDTO() -> QuestionDTO {
-//        .init(
-//            id: self.id,
-//            title: self.$title.value
-//        )
-        return QuestionDTO(id: self.id, statement: self.statement, response: self.response, creationDate: self.creationDate ?? Date.now, isShared: self.isShared)
+        return QuestionDTO(id: self.id ?? UUID(), statement: self.statement, response: self.response, creationDate: self.creationDate ?? Date.now, isShared: self.isShared)
     }
 }

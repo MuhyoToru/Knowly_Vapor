@@ -17,24 +17,37 @@ struct UserController: RouteCollection {
         users.get(use: self.index)
         users.post(use: self.create)
         users.post("login", use : self.login)
-//        users.group(":userID") { user in
-//            user.get(use: self.getUserByID)
-//        }
         
         let protectedRoutes = users.grouped(JWTMiddleware())
         protectedRoutes.get("profile", use: self.profile)
         protectedRoutes.get(":userID", use: self.delete)
+        protectedRoutes.post("update", use: self.update)
     }
 
-    @Sendable func index(req: Request) async throws -> [UserDTO] {
-        try await User.query(on: req.db).all().map { $0.toDTO() }
+    @Sendable func index(req: Request) async throws -> [UserShortDTO] {
+//        try await User.query(on: req.db).filter({ $0.isDeleted == false }).map { $0.toShortDTO() }
+//        try await User.query(on: req.db).filter(\.$isDeleted == false).map { $0.toShortDTO() }
+        let unfilteredUserArray = try await User.query(on: req.db).all()//.map { $0.toShortDTO() }
+        var filteredUserArray : [UserShortDTO] = []
+        
+        for user in unfilteredUserArray {
+            if user.isDeleted == false {
+                filteredUserArray.append(user.toShortDTO())
+            }
+        }
+        
+        return filteredUserArray
     }
 
-    @Sendable func create(req: Request) async throws -> UserDTO {
-        let user = try req.content.decode(UserDTO.self).toModel()
+    @Sendable func create(req: Request) async throws -> HTTPStatus {
+        let user = try req.content.decode(User.self)
 
+        user.password = try Bcrypt.hash(user.password)
+        user.isDeleted = false
+        user.dateCreationAccount = Date.now
+        
         try await user.save(on: req.db)
-        return user.toDTO()
+        return .accepted
     }
 
     @Sendable func delete(req: Request) async throws -> HTTPStatus {
@@ -77,5 +90,22 @@ struct UserController: RouteCollection {
         let signer = JWTSigner.hs256(key: secretKey)
         let token = try signer.sign(payload)
         return token
+    }
+    
+    @Sendable func update(req: Request) async throws -> HTTPStatus {
+        let newUser = try req.content.decode(User.self)
+        
+        let payload = try req.auth.require(UserPayload.self)
+        
+        guard let user = try await User.find(payload.userId, on : req.db) else {
+            throw Abort(.notFound)
+        }
+        
+        user.username = newUser.username
+        user.email = newUser.email
+        user.password = newUser.password
+        
+        try await user.save(on: req.db)
+        return .accepted
     }
 }

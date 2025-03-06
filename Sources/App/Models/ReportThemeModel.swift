@@ -21,7 +21,7 @@ final class ReportTheme: Model, Content, @unchecked Sendable {
     init() { }
 
     init(id: UUID? = nil, name: String) {
-        self.id = id
+        self.id = id ?? UUID()
         self.name = name
     }
 }

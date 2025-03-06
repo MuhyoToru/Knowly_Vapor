@@ -23,7 +23,7 @@ final class Report: Model, Content, @unchecked Sendable {
     init() { }
 
     init(id: UUID? = nil, moreDetails: String, creationDate: Date) {
-        self.id = id
+        self.id = id ?? UUID()
         self.moreDetails = moreDetails
         self.creationDate = creationDate
     }

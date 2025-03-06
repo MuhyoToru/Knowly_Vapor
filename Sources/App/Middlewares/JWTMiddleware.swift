@@ -19,10 +19,10 @@ final class JWTMiddleware: Middleware {
         }
         
         let signer = JWTSigner.hs256(key: secretKey)
-        let payload : PayloadJWT
+        let payload : UserPayload
         
         do {
-            payload = try signer.verify(String(token), as : PayloadJWT.self)
+            payload = try signer.verify(String(token), as : UserPayload.self)
         } catch {
             return request.eventLoop.future(error: Abort(.unauthorized, reason : "Invalid Token"))
         }

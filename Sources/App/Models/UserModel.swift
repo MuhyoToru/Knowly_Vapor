@@ -31,8 +31,8 @@ final class User: Model, @unchecked Sendable {
 
     init() { }
 
-    init(id: UUID? = nil, username: String, email: String, password: String, isDeleted: Bool? = false, dateCreationAccount: Date? = Date.now) {
-        self.id = id
+    init(id: UUID? = nil, username: String, email: String, password: String, isDeleted: Bool, dateCreationAccount: Date) {
+        self.id = id ?? UUID()
         self.username = username
         self.email = email
         self.password = password
@@ -41,10 +41,10 @@ final class User: Model, @unchecked Sendable {
     }
     
     func toDTO() -> UserDTO {
-//        .init(
-//            id: self.id,
-//            title: self.$title.value
-//        )
-        return UserDTO(id: self.id, username: self.username, email: self.email, dateCreationAccount: self.dateCreationAccount ?? Date.now, questionFavorites: [])
+        return UserDTO(id: self.id ?? UUID(), username: self.username, email: self.email, dateCreationAccount: self.dateCreationAccount ?? Date.now, questionFavorites: [])
+    }
+    
+    func toShortDTO() -> UserShortDTO {
+        return UserShortDTO(id: self.id ?? UUID(), username: self.username, dateCreationAccount: self.dateCreationAccount ?? Date.now)
     }
 }

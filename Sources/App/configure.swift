@@ -20,10 +20,6 @@ public func configure(_ app: Application) async throws {
 
     let fileMiddleware = FileMiddleware(publicDirectory: app.directory.publicDirectory)
     app.middleware.use(fileMiddleware)
-    
-    let secretKey = "ZakFit_Secret_Key_00001"
-    let hmacKey = HMACKey(from: Data(secretKey.utf8))
-    await app.jwt.keys.add(hmac: hmacKey, digestAlgorithm: .sha256)
 
     let corsConfiguration = CORSMiddleware.Configuration(
     allowedOrigin : .all,

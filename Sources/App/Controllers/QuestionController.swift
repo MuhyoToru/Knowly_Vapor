@@ -20,21 +20,18 @@ struct QuestionController: RouteCollection {
         }
     }
 
-    @Sendable
-    func index(req: Request) async throws -> [QuestionDTO] {
+    @Sendable func index(req: Request) async throws -> [QuestionDTO] {
         try await Question.query(on: req.db).all().map { $0.toDTO() }
     }
 
-    @Sendable
-    func create(req: Request) async throws -> QuestionDTO {
+    @Sendable func create(req: Request) async throws -> QuestionDTO {
         let question = try req.content.decode(QuestionDTO.self).toModel()
 
         try await question.save(on: req.db)
         return question.toDTO()
     }
 
-    @Sendable
-    func delete(req: Request) async throws -> HTTPStatus {
+    @Sendable func delete(req: Request) async throws -> HTTPStatus {
         guard let question = try await Question.find(req.parameters.get("questionID"), on: req.db) else {
             throw Abort(.notFound)
         }

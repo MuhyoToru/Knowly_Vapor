@@ -20,21 +20,18 @@ struct QuestionThemeController: RouteCollection {
         }
     }
 
-    @Sendable
-    func index(req: Request) async throws -> [QuestionTheme] {
-        try await QuestionTheme.query(on: req.db).all()//.map { $0.toDTO() }
+    @Sendable func index(req: Request) async throws -> [QuestionTheme] {
+        try await QuestionTheme.query(on: req.db).all()
     }
 
-    @Sendable
-    func create(req: Request) async throws -> QuestionTheme {
-        let questionTheme = try req.content.decode(QuestionTheme.self)//.toModel()
+    @Sendable func create(req: Request) async throws -> QuestionTheme {
+        let questionTheme = try req.content.decode(QuestionTheme.self)
 
         try await questionTheme.save(on: req.db)
-        return questionTheme//.toDTO()
+        return questionTheme
     }
 
-    @Sendable
-    func delete(req: Request) async throws -> HTTPStatus {
+    @Sendable func delete(req: Request) async throws -> HTTPStatus {
         guard let questionTheme = try await QuestionTheme.find(req.parameters.get("questionThemeID"), on: req.db) else {
             throw Abort(.notFound)
         }
