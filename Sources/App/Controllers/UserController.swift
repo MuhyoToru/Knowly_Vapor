@@ -25,9 +25,7 @@ struct UserController: RouteCollection {
     }
 
     @Sendable func index(req: Request) async throws -> [UserShortDTO] {
-//        try await User.query(on: req.db).filter({ $0.isDeleted == false }).map { $0.toShortDTO() }
-//        try await User.query(on: req.db).filter(\.$isDeleted == false).map { $0.toShortDTO() }
-        let unfilteredUserArray = try await User.query(on: req.db).all()//.map { $0.toShortDTO() }
+        let unfilteredUserArray = try await User.query(on: req.db).all()
         var filteredUserArray : [UserShortDTO] = []
         
         for user in unfilteredUserArray {

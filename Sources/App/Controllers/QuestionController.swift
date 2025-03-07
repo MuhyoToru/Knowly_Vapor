@@ -21,14 +21,28 @@ struct QuestionController: RouteCollection {
     }
 
     @Sendable func index(req: Request) async throws -> [QuestionDTO] {
-        try await Question.query(on: req.db).all().map { $0.toDTO() }
+        let questions = try await Question.query(on: req.db).all()
+        
+        return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
+            for question in questions {
+                group.addTask {
+                    return try await question.toDTO(on: req.db)
+                }
+            }
+            
+            var dtos: [QuestionDTO] = []
+            for try await dto in group {
+                dtos.append(dto)
+            }
+            return dtos
+        }
     }
 
     @Sendable func create(req: Request) async throws -> QuestionDTO {
         let question = try req.content.decode(QuestionDTO.self).toModel()
 
         try await question.save(on: req.db)
-        return question.toDTO()
+        return try await question.toDTO(on: req.db)
     }
 
     @Sendable func delete(req: Request) async throws -> HTTPStatus {

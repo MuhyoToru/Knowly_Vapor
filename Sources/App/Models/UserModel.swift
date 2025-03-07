@@ -41,10 +41,20 @@ final class User: Model, @unchecked Sendable {
     }
     
     func toDTO() -> UserDTO {
-        return UserDTO(id: self.id ?? UUID(), username: self.username, email: self.email, dateCreationAccount: self.dateCreationAccount ?? Date.now, questionFavorites: [])
+        return UserDTO(
+            id: self.id ?? UUID(),
+            username: self.username,
+            email: self.email,
+            dateCreationAccount: self.dateCreationAccount ?? Date.now,
+            questionFavorites: []
+        )
     }
     
     func toShortDTO() -> UserShortDTO {
-        return UserShortDTO(id: self.id ?? UUID(), username: self.username, dateCreationAccount: self.dateCreationAccount ?? Date.now)
+        return UserShortDTO(
+            id: self.id ?? UUID(),
+            username: self.username,
+            dateCreationAccount: self.dateCreationAccount ?? Date.now
+        )
     }
 }

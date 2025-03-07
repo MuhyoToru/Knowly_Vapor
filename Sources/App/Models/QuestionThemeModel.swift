@@ -24,4 +24,11 @@ final class QuestionTheme: Model, Content, @unchecked Sendable {
         self.id = id ?? UUID()
         self.name = name
     }
+    
+    func toDTO() -> QuestionThemeDTO {
+        return QuestionThemeDTO(
+            id: self.id ?? UUID(),
+            name: self.name
+        )
+    }
 }

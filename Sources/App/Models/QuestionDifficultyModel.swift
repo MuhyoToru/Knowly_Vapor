@@ -24,4 +24,11 @@ final class QuestionDifficulty: Model, Content, @unchecked Sendable {
         self.id = id ?? UUID()
         self.name = name
     }
+    
+    func toDTO() -> QuestionDifficultyDTO {
+        return QuestionDifficultyDTO(
+            id: self.id ?? UUID(),
+            name: self.name
+        )
+    }
 }
