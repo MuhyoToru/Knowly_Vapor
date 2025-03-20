@@ -1,5 +1,5 @@
 {
-  "originHash" : "fef7ea63cea44bbed6bee71a453a96a77ef862106de6229321e5c57aef7ff00c",
+  "originHash" : "ccea4a28013c8d84cda303577235d49c00f3cea2fe63d1cd9e0fc49629d7a0a4",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -80,6 +80,15 @@
       "state" : {
         "revision" : "13e7513b3ba0afa13967daf77af2fb4ad087306c",
         "version" : "4.13.5"
+      }
+    },
+    {
+      "identity" : "jwtdecode.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/auth0/JWTDecode.swift",
+      "state" : {
+        "revision" : "1e153ef009969543191970c66b7c60163c0b4a65",
+        "version" : "3.2.0"
       }
     },
     {
