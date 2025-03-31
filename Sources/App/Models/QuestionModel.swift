@@ -40,13 +40,16 @@ final class Question: Model, @unchecked Sendable {
     
     init() { }
     
-    init(id: UUID? = nil, statement: String, response: String, creationDate: Date? = nil, isDeleted: Bool, isShared: Bool) {
+    init(id: UUID? = nil, statement: String, response: String, creationDate: Date? = nil, isDeleted: Bool, isShared: Bool, idUser : UUID, idQuestionDifficulty: UUID, idQuestionTheme: UUID) {
         self.id = id ?? UUID()
         self.statement = statement
         self.response = response
         self.creationDate = creationDate
         self.isDeleted = isDeleted
         self.isShared = isShared
+        self.idUser = idUser
+        self.idQuestionDifficulty = idQuestionDifficulty
+        self.idQuestionTheme = idQuestionTheme
     }
     
     func toDTO(on db: Database) async throws -> QuestionDTO {
@@ -65,6 +68,7 @@ final class Question: Model, @unchecked Sendable {
             numberFavorites: 0,
             creationDate: self.creationDate ?? Date(),
             lastGoodResponse: nil,
+            streak: nil,
             isShared: self.isShared,
             questionDifficulty: questionDifficulty.toDTO(),
             questionTheme: questionTheme.toDTO(),

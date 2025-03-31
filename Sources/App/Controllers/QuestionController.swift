@@ -19,24 +19,26 @@ struct QuestionController: RouteCollection {
         protectedRoutes.get("communityQuestions", use: self.getCommunityQuestions)
         protectedRoutes.get("favQuestions", use: self.getFavQuestions)
         protectedRoutes.get("userQuestions", use: self.getUserQuestions)
+        protectedRoutes.get("todayQuestions", use: self.getTodayQuestions)
         protectedRoutes.post(use: self.create)
         protectedRoutes.group(":questionID") { question in
             question.delete(use: self.delete)
         }
+        
+        let favRoutes = questions.grouped("addToFav")
+        
+        favRoutes.get(":questionID", use: self.addToFav)
     }
     
     @Sendable func getCommunityQuestions(req: Request) async throws -> [QuestionDTO] {
         let idUser = try await DecodeRequest().getIdFromJWT(req: req)
         
-        // Vérification si la base de données est de type SQLDatabase
         if let sql = req.db as? SQLDatabase {
-            // Requête SQL brute pour récupérer les questions qui ne sont pas de l'utilisateur
             let questions = try await sql.raw("""
                 SELECT * FROM questions
                 WHERE id_user != UNHEX(REPLACE(\(bind: idUser), '-', ''))
             """).all(decodingFluent: Question.self)
             
-            // Transformer les questions récupérées en DTO
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
                 for question in questions {
                     group.addTask {
@@ -52,7 +54,6 @@ struct QuestionController: RouteCollection {
             }
         }
         
-        // Si la base de données n'est pas un SQLDatabase, on peut lancer une erreur ou gérer autrement
         throw Abort(.internalServerError, reason: "La base de données n'est pas un SQLDatabase")
     }
 
@@ -60,21 +61,27 @@ struct QuestionController: RouteCollection {
     @Sendable func getFavQuestions(req: Request) async throws -> [QuestionDTO] {
         let idUser = try await DecodeRequest().getIdFromJWT(req: req)
         
-        // Vérification si la base de données est de type SQLDatabase
         if let sql = req.db as? SQLDatabase {
-            // Requête SQL brute pour récupérer les questions mises en favoris par l'utilisateur
-            let questions = try await sql.raw("""
-                SELECT questions.* 
+            let rows = try await sql.raw("""
+                SELECT questions.*, 
+                       question_favorites.last_good_response, 
+                       question_favorites.streak
                 FROM questions
                 JOIN question_favorites ON questions.id = question_favorites.id_question
-                WHERE question_favorites.id_user = UNHEX(REPLACE(\(bind: idUser), '-', ''))
-            """).all(decodingFluent: Question.self)
+                WHERE question_favorites.id_user = \(bind: idUser)
+            """).all()
             
-            // Transformer les questions récupérées en DTO
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
-                for question in questions {
+                for row in rows {
                     group.addTask {
-                        return try await question.toDTO(on: req.db)
+                        let question = try row.decode(fluentModel: Question.self)
+                        let lastGoodResponse: Date? = try row.decode(column: "last_good_response", as: Date?.self)
+                        let streak: Int? = try row.decode(column: "streak", as: Int?.self)
+                        
+                        var questionDTO = try await question.toDTO(on: req.db)
+                        questionDTO.lastGoodResponse = lastGoodResponse
+                        questionDTO.streak = streak
+                        return questionDTO
                     }
                 }
                 
@@ -86,22 +93,19 @@ struct QuestionController: RouteCollection {
             }
         }
         
-        // Si la base de données n'est pas un SQLDatabase, on peut lancer une erreur ou gérer autrement
         throw Abort(.internalServerError, reason: "La base de données n'est pas un SQLDatabase")
     }
+
     
     @Sendable func getUserQuestions(req: Request) async throws -> [QuestionDTO] {
         let idUser = try await DecodeRequest().getIdFromJWT(req: req)
         
-        // Vérification si la base de données est de type SQLDatabase
         if let sql = req.db as? SQLDatabase {
-            // Requête SQL brute pour récupérer les questions qui ne sont pas de l'utilisateur
             let questions = try await sql.raw("""
                 SELECT * FROM questions
                 WHERE id_user = UNHEX(REPLACE(\(bind: idUser), '-', ''))
             """).all(decodingFluent: Question.self)
             
-            // Transformer les questions récupérées en DTO
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
                 for question in questions {
                     group.addTask {
@@ -117,9 +121,61 @@ struct QuestionController: RouteCollection {
             }
         }
         
-        // Si la base de données n'est pas un SQLDatabase, on peut lancer une erreur ou gérer autrement
         throw Abort(.internalServerError, reason: "La base de données n'est pas un SQLDatabase")
     }
+    
+    @Sendable func getTodayQuestions(req: Request) async throws -> [QuestionDTO] {
+        let idUser = try await DecodeRequest().getIdFromJWT(req: req)
+        
+        if let sql = req.db as? SQLDatabase {
+            let today = Calendar.current.startOfDay(for: Date())
+
+            let rows = try await sql.raw("""
+                SELECT questions.*, 
+                       question_favorites.last_good_response, 
+                       question_favorites.streak
+                FROM questions
+                JOIN question_favorites ON questions.id = question_favorites.id_question
+                WHERE question_favorites.id_user = \(bind: idUser)
+            """).all()
+            
+            return try await withThrowingTaskGroup(of: QuestionDTO?.self) { group in
+                for row in rows {
+                    group.addTask {
+                        let question = try row.decode(fluentModel: Question.self)
+                        let lastGoodResponse: Date? = try row.decode(column: "last_good_response", as: Date?.self)
+                        let streak: Int? = try row.decode(column: "streak", as: Int?.self)
+
+                        guard let lastGoodResponse = lastGoodResponse, let streak = streak else {
+                            return nil
+                        }
+
+                        let nextReviewDate = Calendar.current.startOfDay(for: lastGoodResponse.addingTimeInterval(Double(streak) * 86400))
+
+                        if nextReviewDate <= today {
+                            var questionDTO = try await question.toDTO(on: req.db)
+                            questionDTO.lastGoodResponse = lastGoodResponse
+                            questionDTO.streak = streak
+                            return questionDTO
+                        }
+                        
+                        return nil
+                    }
+                }
+                
+                var dtos: [QuestionDTO] = []
+                for try await dto in group {
+                    if let dto = dto {
+                        dtos.append(dto)
+                    }
+                }
+                return dtos
+            }
+        }
+        
+        throw Abort(.internalServerError, reason: "La base de données n'est pas un SQLDatabase")
+    }
+
 
     @Sendable func create(req: Request) async throws -> QuestionDTO {
         let question = try req.content.decode(QuestionDTO.self).toModel()
@@ -128,6 +184,19 @@ struct QuestionController: RouteCollection {
         return try await question.toDTO(on: req.db)
     }
 
+    @Sendable func addToFav(req: Request) async throws -> HTTPStatus {
+        guard let question = try await Question.find(req.parameters.get("questionID"), on: req.db) else {
+            throw Abort(.notFound)
+        }
+        
+        let idUser = try await DecodeRequest().getIdFromJWT(req: req)
+        
+        let questionFavorite = QuestionFavorite(idUser: idUser, idQuestion: question.id!)
+        
+        try await questionFavorite.save(on: req.db)
+        return .ok
+    }
+    
     @Sendable func delete(req: Request) async throws -> HTTPStatus {
         guard let question = try await Question.find(req.parameters.get("questionID"), on: req.db) else {
             throw Abort(.notFound)
