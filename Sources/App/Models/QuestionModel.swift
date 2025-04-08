@@ -67,7 +67,7 @@ final class Question: Model, @unchecked Sendable {
             response: self.response,
             numberFavorites: 0,
             creationDate: self.creationDate ?? Date(),
-            lastGoodResponse: nil,
+            nextResponseDate: nil,
             streak: nil,
             isShared: self.isShared,
             questionDifficulty: questionDifficulty.toDTO(),

@@ -64,7 +64,7 @@ struct QuestionController: RouteCollection {
         if let sql = req.db as? SQLDatabase {
             let rows = try await sql.raw("""
                 SELECT questions.*, 
-                       question_favorites.last_good_response, 
+                       question_favorites.next_response_date, 
                        question_favorites.streak
                 FROM questions
                 JOIN question_favorites ON questions.id = question_favorites.id_question
@@ -75,11 +75,11 @@ struct QuestionController: RouteCollection {
                 for row in rows {
                     group.addTask {
                         let question = try row.decode(fluentModel: Question.self)
-                        let lastGoodResponse: Date? = try row.decode(column: "last_good_response", as: Date?.self)
+                        let nextResponseDate: Date? = try row.decode(column: "next_response_date", as: Date?.self)
                         let streak: Int? = try row.decode(column: "streak", as: Int?.self)
                         
                         var questionDTO = try await question.toDTO(on: req.db)
-                        questionDTO.lastGoodResponse = lastGoodResponse
+                        questionDTO.nextResponseDate = nextResponseDate
                         questionDTO.streak = streak
                         return questionDTO
                     }
@@ -132,7 +132,7 @@ struct QuestionController: RouteCollection {
 
             let rows = try await sql.raw("""
                 SELECT questions.*, 
-                       question_favorites.last_good_response, 
+                       question_favorites.next_response_date, 
                        question_favorites.streak
                 FROM questions
                 JOIN question_favorites ON questions.id = question_favorites.id_question
@@ -143,18 +143,16 @@ struct QuestionController: RouteCollection {
                 for row in rows {
                     group.addTask {
                         let question = try row.decode(fluentModel: Question.self)
-                        let lastGoodResponse: Date? = try row.decode(column: "last_good_response", as: Date?.self)
+                        let nextResponseDate: Date? = try row.decode(column: "next_response_date", as: Date?.self)
                         let streak: Int? = try row.decode(column: "streak", as: Int?.self)
 
-                        guard let lastGoodResponse = lastGoodResponse, let streak = streak else {
+                        guard let nextResponseDate = nextResponseDate, let streak = streak else {
                             return nil
                         }
 
-                        let nextReviewDate = Calendar.current.startOfDay(for: lastGoodResponse.addingTimeInterval(Double(streak) * 86400))
-
-                        if nextReviewDate <= today {
+                        if nextResponseDate <= today {
                             var questionDTO = try await question.toDTO(on: req.db)
-                            questionDTO.lastGoodResponse = lastGoodResponse
+                            questionDTO.nextResponseDate = nextResponseDate
                             questionDTO.streak = streak
                             return questionDTO
                         }

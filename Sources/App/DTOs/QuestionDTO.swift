@@ -13,7 +13,7 @@ struct QuestionDTO: Content {
     var response: String
     var numberFavorites: Int
     var creationDate: Date
-    var lastGoodResponse: Date?
+    var nextResponseDate: Date?
     var streak: Int?
     var isShared: Bool
     var questionDifficulty: QuestionDifficultyDTO
