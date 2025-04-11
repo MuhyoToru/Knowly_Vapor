@@ -18,8 +18,8 @@ final class QuestionFavorite: Model, Content, @unchecked Sendable {
     @Field(key: "streak")
     var streak: Int
     
-    @Field(key: "last_good_response")
-    var lastGoodResponse: Date
+    @Field(key: "next_response_date")
+    var nextResponseDate: Date
     
     @Field(key: "id_user")
     var idUser: UUID
@@ -32,7 +32,7 @@ final class QuestionFavorite: Model, Content, @unchecked Sendable {
     init(id: UUID? = nil, idUser: UUID, idQuestion: UUID) {
         self.id = id
         self.streak = 0
-        self.lastGoodResponse = Date.now
+        self.nextResponseDate = Date.now
         self.idUser = idUser
         self.idQuestion = idQuestion
     }
