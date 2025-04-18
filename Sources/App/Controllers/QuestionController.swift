@@ -37,7 +37,7 @@ struct QuestionController: RouteCollection {
         if let sql = req.db as? SQLDatabase {
             let questions = try await sql.raw("""
                 SELECT * FROM questions
-                WHERE id_user != UNHEX(REPLACE(\(bind: idUser), '-', ''))
+                WHERE id_user != \(bind: idUser)
             """).all(decodingFluent: Question.self)
             
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
@@ -51,6 +51,7 @@ struct QuestionController: RouteCollection {
                 for try await dto in group {
                     dtos.append(dto)
                 }
+                
                 return dtos
             }
         }
@@ -64,12 +65,7 @@ struct QuestionController: RouteCollection {
         
         if let sql = req.db as? SQLDatabase {
             let rows = try await sql.raw("""
-                SELECT questions.*, 
-                       question_favorites.next_response_date, 
-                       question_favorites.streak
-                FROM questions
-                JOIN question_favorites ON questions.id = question_favorites.id_question
-                WHERE question_favorites.id_user = \(bind: idUser)
+                SELECT * FROM fav_questions WHERE id_user = \(bind: idUser)
             """).all()
             
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
@@ -104,7 +100,7 @@ struct QuestionController: RouteCollection {
         if let sql = req.db as? SQLDatabase {
             let questions = try await sql.raw("""
                 SELECT * FROM questions
-                WHERE id_user = UNHEX(REPLACE(\(bind: idUser), '-', ''))
+                WHERE id_user = \(bind: idUser)
             """).all(decodingFluent: Question.self)
             
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in

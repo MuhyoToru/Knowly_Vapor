@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost
--- Généré le : ven. 11 avr. 2025 à 17:15
+-- Généré le : ven. 18 avr. 2025 à 10:08
 -- Version du serveur : 10.4.28-MariaDB
--- Version de PHP : 8.2.4
+-- Version de PHP : 8.0.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,42 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `knowly_db`
 --
+
+DELIMITER $$
+--
+-- Procédures
+--
+CREATE DEFINER=`root`@`localhost` PROCEDURE `selectFavQuestions` (IN `p_id_user` VARCHAR(100))   BEGIN
+    SELECT questions.*, question_favorites.next_response_date, question_favorites.streak FROM questions
+    JOIN question_favorites ON questions.id = question_favorites.id_question
+    WHERE question_favorites.id_user = UNHEX(REPLACE(p_id_user, '-', ''));
+END$$
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `selectQuestions` ()   BEGIN
+    SELECT * FROM questions;
+END$$
+
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
+-- Doublure de structure pour la vue `fav_questions`
+-- (Voir ci-dessous la vue réelle)
+--
+CREATE TABLE `fav_questions` (
+`id` binary(16)
+,`statement` varchar(255)
+,`response` varchar(255)
+,`is_shared` tinyint(1)
+,`creation_date` date
+,`is_deleted` tinyint(1)
+,`id_user` binary(16)
+,`id_question_difficulty` binary(16)
+,`id_question_theme` binary(16)
+,`next_response_date` date
+,`streak` int(11)
+);
 
 -- --------------------------------------------------------
 
@@ -44,8 +80,20 @@ CREATE TABLE `questions` (
 --
 
 INSERT INTO `questions` (`id`, `statement`, `response`, `is_shared`, `creation_date`, `is_deleted`, `id_user`, `id_question_difficulty`, `id_question_theme`) VALUES
+(0x07d3ee1c7b4a4360922a64679de7f2e7, 'Combien y a t-il de planète dans le système solaire ?', '8', 1, '2025-04-17', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x4fd03bc274be448ab1c4927a91e1c19b),
 (0xa9dee7963d7c48d4bded17be8a48d75e, 'Combien font 1+1 ?', '2', 1, '2025-03-21', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3),
 (0xbe9779229d7544b7889cae7313b7d9d7, 'Combien font 2+2 ?', '4', 1, '2025-04-11', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3);
+
+--
+-- Déclencheurs `questions`
+--
+DELIMITER $$
+CREATE TRIGGER `addQuestionToFavorite` AFTER INSERT ON `questions` FOR EACH ROW BEGIN
+    INSERT INTO question_favorites (id, streak, next_response_date, id_user, id_question)
+    VALUES (UNHEX(REPLACE(UUID(), '-', '')), 0, NOW() + INTERVAL 1 DAY, NEW.id_user, NEW.id);
+END
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -87,6 +135,7 @@ CREATE TABLE `question_favorites` (
 
 INSERT INTO `question_favorites` (`id`, `streak`, `next_response_date`, `id_user`, `id_question`) VALUES
 (0x4e2a10b8e9a447caa9a4ada65bd1ecca, 0, '2025-04-11', 0x31a16d369ea0441980079aba874691f8, 0xbe9779229d7544b7889cae7313b7d9d7),
+(0xdfcb4d0a1b6d11f0bba202bd5dc36ec7, 0, '2025-04-17', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x07d3ee1c7b4a4360922a64679de7f2e7),
 (0xffa094e5fe384a1fbb5d5cd4db5366b3, 6, '2025-04-18', 0x31a16d369ea0441980079aba874691f8, 0xa9dee7963d7c48d4bded17be8a48d75e);
 
 -- --------------------------------------------------------
@@ -174,7 +223,17 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `is_deleted`, `date_creation_account`) VALUES
 (0x31a16d369ea0441980079aba874691f8, 'Louis', 'louis@test.com', '$2b$12$T9WYGXmDoRI6Hzpz9RnrV.NPMEIuTIVpuq.FM.f7A0Epxq9i6t8dm', 0, '2025-03-20'),
+(0x34e8d0e7fa6c44d690103c738ae8ad06, 'random', 'random@test.com', '$2b$12$uMl4SByz5Z.RwewEY/zzeurSHVUQwHba1U6D/Nex7qlY77dCHK8W2', 0, '2025-04-17'),
 (0x78867977678d4de7a9d75576aca2bf93, 'Pierre', 'pierre@test.com', '$2b$12$MjpLdtRA1ah3WhGZqQXDk.RrZ/WSy6t3toY0.mEWfhn8a2pmW40gm', 1, '2025-03-06');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la vue `fav_questions`
+--
+DROP TABLE IF EXISTS `fav_questions`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `fav_questions`  AS SELECT `questions`.`id` AS `id`, `questions`.`statement` AS `statement`, `questions`.`response` AS `response`, `questions`.`is_shared` AS `is_shared`, `questions`.`creation_date` AS `creation_date`, `questions`.`is_deleted` AS `is_deleted`, `questions`.`id_user` AS `id_user`, `questions`.`id_question_difficulty` AS `id_question_difficulty`, `questions`.`id_question_theme` AS `id_question_theme`, `question_favorites`.`next_response_date` AS `next_response_date`, `question_favorites`.`streak` AS `streak` FROM (`questions` join `question_favorites` on(`questions`.`id` = `question_favorites`.`id_question`)) ;
 
 --
 -- Index pour les tables déchargées
