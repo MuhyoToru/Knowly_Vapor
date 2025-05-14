@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost
--- Généré le : ven. 18 avr. 2025 à 10:08
+-- Généré le : mer. 14 mai 2025 à 11:10
 -- Version du serveur : 10.4.28-MariaDB
 -- Version de PHP : 8.0.28
 
@@ -81,6 +81,26 @@ CREATE TABLE `questions` (
 
 INSERT INTO `questions` (`id`, `statement`, `response`, `is_shared`, `creation_date`, `is_deleted`, `id_user`, `id_question_difficulty`, `id_question_theme`) VALUES
 (0x07d3ee1c7b4a4360922a64679de7f2e7, 'Combien y a t-il de planète dans le système solaire ?', '8', 1, '2025-04-17', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x4fd03bc274be448ab1c4927a91e1c19b),
+(0x39178a4630a311f0bba202bd5dc36ec7, 'Quelle est la capitale de la France ?', 'Paris', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xba2ab4e0ee584c6bab5ea390de9fee96),
+(0x3917d56e30a311f0bba202bd5dc36ec7, 'Combien de continents existe-t-il ?', '7', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xd96a74e2f95a4e2285123545778edfc9, 0xba2ab4e0ee584c6bab5ea390de9fee96),
+(0x3917d88e30a311f0bba202bd5dc36ec7, 'Quel est l’élément chimique H ?', 'Hydrogène', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xfb10adb979994bc893a0eb0347534ead),
+(0x3917d99c30a311f0bba202bd5dc36ec7, 'Quel est le résultat de 5x5 ?', '25', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3),
+(0x3917f65230a311f0bba202bd5dc36ec7, 'Qui a écrit \"Le Cid\" ?', 'Corneille', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xd96a74e2f95a4e2285123545778edfc9, 0x7039ae7b101b4e4caf774ab23ada853a),
+(0x3917fe4030a311f0bba202bd5dc36ec7, 'Quel est le pays d’origine du mot \"Ketchup\" ?', 'Chine', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xbc2f5f7128c942c0b07c263245569ef9),
+(0x3917ff8a30a311f0bba202bd5dc36ec7, 'Combien de côtés a un hexagone ?', '6', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3),
+(0x3918006630a311f0bba202bd5dc36ec7, 'Qu’est-ce qu’un synonyme ?', 'Un mot qui a un sens proche d’un autre', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x7039ae7b101b4e4caf774ab23ada853a),
+(0x3918013830a311f0bba202bd5dc36ec7, 'Quel est l’organe principal de la respiration ?', 'Les poumons', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xd96a74e2f95a4e2285123545778edfc9, 0x238b37c2ad8a4b9b89e648ea1a89107b),
+(0x3918020030a311f0bba202bd5dc36ec7, 'Que mesure un thermomètre ?', 'La température', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x4fd03bc274be448ab1c4927a91e1c19b),
+(0x391802c830a311f0bba202bd5dc36ec7, 'Quelle est la langue parlée au Brésil ?', 'Portugais', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xba2ab4e0ee584c6bab5ea390de9fee96),
+(0x391803c230a311f0bba202bd5dc36ec7, 'Quelle planète est la plus proche du Soleil ?', 'Mercure', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xd96a74e2f95a4e2285123545778edfc9, 0x4fd03bc274be448ab1c4927a91e1c19b),
+(0x3918048030a311f0bba202bd5dc36ec7, 'Quelle est la racine carrée de 81 ?', '9', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3),
+(0x3918054830a311f0bba202bd5dc36ec7, 'Quel est le mot anglais pour \"chien\" ?', 'Dog', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xe447e12132304b119be0629495fd77bf),
+(0x391805fc30a311f0bba202bd5dc36ec7, 'Que produit un volcan ?', 'De la lave', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xd96a74e2f95a4e2285123545778edfc9, 0x4fd03bc274be448ab1c4927a91e1c19b),
+(0x391806f630a311f0bba202bd5dc36ec7, 'Quel est l’océan le plus grand ?', 'Pacifique', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xd96a74e2f95a4e2285123545778edfc9, 0xba2ab4e0ee584c6bab5ea390de9fee96),
+(0x391807be30a311f0bba202bd5dc36ec7, 'Quelle est la capitale du Canada ?', 'Ottawa', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xd96a74e2f95a4e2285123545778edfc9, 0xba2ab4e0ee584c6bab5ea390de9fee96),
+(0x3918087c30a311f0bba202bd5dc36ec7, 'Quel animal est le plus grand sur Terre ?', 'La baleine bleue', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x238b37c2ad8a4b9b89e648ea1a89107b),
+(0x3918093a30a311f0bba202bd5dc36ec7, 'Quel est l’acide dans notre estomac ?', 'Acide chlorhydrique', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x1ba744b533594078ab8daccd7c79a2da, 0xfb10adb979994bc893a0eb0347534ead),
+(0x39180a1630a311f0bba202bd5dc36ec7, 'Que veut dire HTTP ?', 'HyperText Transfer Protocol', 1, '2025-05-14', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xd96a74e2f95a4e2285123545778edfc9, 0xe9bc675f74a34486a30c78d1c4bcfc52),
 (0xa9dee7963d7c48d4bded17be8a48d75e, 'Combien font 1+1 ?', '2', 1, '2025-03-21', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3),
 (0xbe9779229d7544b7889cae7313b7d9d7, 'Combien font 2+2 ?', '4', 1, '2025-04-11', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3);
 
@@ -91,6 +111,13 @@ DELIMITER $$
 CREATE TRIGGER `addQuestionToFavorite` AFTER INSERT ON `questions` FOR EACH ROW BEGIN
     INSERT INTO question_favorites (id, streak, next_response_date, id_user, id_question)
     VALUES (UNHEX(REPLACE(UUID(), '-', '')), 0, NOW() + INTERVAL 1 DAY, NEW.id_user, NEW.id);
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `removeQuestionFromFavorite` BEFORE DELETE ON `questions` FOR EACH ROW BEGIN
+    DELETE FROM question_favorites
+    WHERE id_user = OLD.id_user AND id_question = OLD.id;
 END
 $$
 DELIMITER ;
@@ -134,8 +161,28 @@ CREATE TABLE `question_favorites` (
 --
 
 INSERT INTO `question_favorites` (`id`, `streak`, `next_response_date`, `id_user`, `id_question`) VALUES
+(0x3917a21030a311f0bba202bd5dc36ec7, 1, '2025-05-14', 0x31a16d369ea0441980079aba874691f8, 0x39178a4630a311f0bba202bd5dc36ec7),
+(0x3917d7c630a311f0bba202bd5dc36ec7, 2, '2025-05-16', 0x31a16d369ea0441980079aba874691f8, 0x3917d56e30a311f0bba202bd5dc36ec7),
+(0x3917d92e30a311f0bba202bd5dc36ec7, 0, '2025-05-13', 0x31a16d369ea0441980079aba874691f8, 0x3917d88e30a311f0bba202bd5dc36ec7),
+(0x3917da1e30a311f0bba202bd5dc36ec7, 3, '2025-05-17', 0x31a16d369ea0441980079aba874691f8, 0x3917d99c30a311f0bba202bd5dc36ec7),
+(0x3917fd1e30a311f0bba202bd5dc36ec7, 1, '2025-05-12', 0x31a16d369ea0441980079aba874691f8, 0x3917f65230a311f0bba202bd5dc36ec7),
+(0x3917ff1c30a311f0bba202bd5dc36ec7, 4, '2025-05-18', 0x31a16d369ea0441980079aba874691f8, 0x3917fe4030a311f0bba202bd5dc36ec7),
+(0x3918001630a311f0bba202bd5dc36ec7, 0, '2025-05-11', 0x31a16d369ea0441980079aba874691f8, 0x3917ff8a30a311f0bba202bd5dc36ec7),
+(0x391800e830a311f0bba202bd5dc36ec7, 2, '2025-05-19', 0x31a16d369ea0441980079aba874691f8, 0x3918006630a311f0bba202bd5dc36ec7),
+(0x391801b030a311f0bba202bd5dc36ec7, 1, '2025-05-15', 0x31a16d369ea0441980079aba874691f8, 0x3918013830a311f0bba202bd5dc36ec7),
+(0x3918027830a311f0bba202bd5dc36ec7, 2, '2025-05-20', 0x31a16d369ea0441980079aba874691f8, 0x3918020030a311f0bba202bd5dc36ec7),
+(0x3918036830a311f0bba202bd5dc36ec7, 0, '2025-05-13', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x391802c830a311f0bba202bd5dc36ec7),
+(0x3918043a30a311f0bba202bd5dc36ec7, 3, '2025-05-17', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x391803c230a311f0bba202bd5dc36ec7),
+(0x391804f830a311f0bba202bd5dc36ec7, 4, '2025-05-18', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x3918048030a311f0bba202bd5dc36ec7),
+(0x391805b630a311f0bba202bd5dc36ec7, 0, '2025-05-12', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x3918054830a311f0bba202bd5dc36ec7),
+(0x3918066a30a311f0bba202bd5dc36ec7, 2, '2025-05-19', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x391805fc30a311f0bba202bd5dc36ec7),
+(0x3918077830a311f0bba202bd5dc36ec7, 1, '2025-05-14', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x391806f630a311f0bba202bd5dc36ec7),
+(0x3918082c30a311f0bba202bd5dc36ec7, 3, '2025-05-17', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x391807be30a311f0bba202bd5dc36ec7),
+(0x391808f430a311f0bba202bd5dc36ec7, 0, '2025-05-11', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x3918087c30a311f0bba202bd5dc36ec7),
+(0x391809c630a311f0bba202bd5dc36ec7, 2, '2025-05-15', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x3918093a30a311f0bba202bd5dc36ec7),
+(0x39180a8e30a311f0bba202bd5dc36ec7, 1, '2025-05-16', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x39180a1630a311f0bba202bd5dc36ec7),
 (0x4e2a10b8e9a447caa9a4ada65bd1ecca, 0, '2025-04-11', 0x31a16d369ea0441980079aba874691f8, 0xbe9779229d7544b7889cae7313b7d9d7),
-(0xdfcb4d0a1b6d11f0bba202bd5dc36ec7, 0, '2025-04-17', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x07d3ee1c7b4a4360922a64679de7f2e7),
+(0xdfcb4d0a1b6d11f0bba202bd5dc36ec7, 1, '2025-04-17', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x07d3ee1c7b4a4360922a64679de7f2e7),
 (0xffa094e5fe384a1fbb5d5cd4db5366b3, 6, '2025-04-18', 0x31a16d369ea0441980079aba874691f8, 0xa9dee7963d7c48d4bded17be8a48d75e);
 
 -- --------------------------------------------------------
