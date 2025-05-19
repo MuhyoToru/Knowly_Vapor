@@ -21,7 +21,8 @@ struct UserController: RouteCollection {
         let protectedRoutes = users.grouped(JWTMiddleware())
         protectedRoutes.get("profile", use: self.profile)
         protectedRoutes.get(":userID", use: self.delete)
-        protectedRoutes.post("update", use: self.update)
+        protectedRoutes.post("updateInfos", use: self.updateInfos)
+        protectedRoutes.post("updatePassword", use: self.updatePassword)
     }
 
     @Sendable func index(req: Request) async throws -> [UserShortDTO] {
@@ -90,7 +91,7 @@ struct UserController: RouteCollection {
         return token
     }
     
-    @Sendable func update(req: Request) async throws -> HTTPStatus {
+    @Sendable func updateInfos(req: Request) async throws -> HTTPStatus {
         let newUser = try req.content.decode(User.self)
         
         let payload = try req.auth.require(UserPayload.self)
@@ -101,6 +102,20 @@ struct UserController: RouteCollection {
         
         user.username = newUser.username
         user.email = newUser.email
+        
+        try await user.save(on: req.db)
+        return .accepted
+    }
+    
+    @Sendable func updatePassword(req: Request) async throws -> HTTPStatus {
+        let newUser = try req.content.decode(User.self)
+        
+        let payload = try req.auth.require(UserPayload.self)
+        
+        guard let user = try await User.find(payload.userId, on : req.db) else {
+            throw Abort(.notFound)
+        }
+        
         user.password = newUser.password
         
         try await user.save(on: req.db)
