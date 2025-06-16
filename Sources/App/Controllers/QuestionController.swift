@@ -22,13 +22,12 @@ struct QuestionController: RouteCollection {
         protectedRoutes.get("todayQuestions", use: self.getTodayQuestions)
         protectedRoutes.post(use: self.create)
         protectedRoutes.post("updateStreak",":addOrSubstract", use: self.updateStreak)
+        protectedRoutes.post("addToFav", ":questionID", use: self.addToFav)
+        protectedRoutes.post("removeToFav", ":questionID", use: self.addToFav)
+        
         protectedRoutes.group(":questionID") { question in
             question.delete(use: self.delete)
         }
-        
-        let favRoutes = questions.grouped("addToFav")
-        
-        favRoutes.get(":questionID", use: self.addToFav)
     }
     
     @Sendable func getCommunityQuestions(req: Request) async throws -> [QuestionDTO] {
@@ -36,8 +35,10 @@ struct QuestionController: RouteCollection {
         
         if let sql = req.db as? SQLDatabase {
             let questions = try await sql.raw("""
-                SELECT * FROM questions
-                WHERE id_user != \(bind: idUser)
+                SELECT questions.*
+                FROM questions
+                LEFT JOIN question_favorites ON questions.id = question_favorites.id_question AND question_favorites.id_user = \(bind: idUser)
+                WHERE questions.id_user != \(bind: idUser) AND question_favorites.id_question IS NULL
             """).all(decodingFluent: Question.self)
             
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
@@ -65,7 +66,12 @@ struct QuestionController: RouteCollection {
         
         if let sql = req.db as? SQLDatabase {
             let rows = try await sql.raw("""
-                SELECT * FROM fav_questions WHERE id_user = \(bind: idUser)
+                SELECT questions.*, 
+                       question_favorites.next_response_date, 
+                       question_favorites.streak
+                FROM questions
+                JOIN question_favorites ON questions.id = question_favorites.id_question
+                WHERE question_favorites.id_user = \(bind: idUser)
             """).all()
             
             return try await withThrowingTaskGroup(of: QuestionDTO.self) { group in
@@ -189,12 +195,44 @@ struct QuestionController: RouteCollection {
             throw Abort(.notFound)
         }
         
-        let idUser = try await DecodeRequest().getIdFromJWT(req: req)
+        let payload = try req.auth.require(UserPayload.self)
         
-        let questionFavorite = QuestionFavorite(idUser: idUser, idQuestion: question.id!)
+        guard let user = try await User.find(payload.userId, on : req.db) else {
+            throw Abort(.notFound)
+        }
+        
+        guard let idUser = user.id else {
+            throw Abort(.notFound)
+        }
+        
+        guard let idQuestion = question.id else {
+            throw Abort(.notFound)
+        }
+        
+        let questionFavorite = QuestionFavorite(idUser: idUser, idQuestion: idQuestion)
         
         try await questionFavorite.save(on: req.db)
-        return .ok
+        return .accepted
+    }
+    
+    @Sendable func removeToFav(req: Request) async throws -> HTTPStatus {
+        guard let idQuestion = req.parameters.get("questionID") else {
+            throw Abort(.notFound)
+        }
+        
+        let payload = try req.auth.require(UserPayload.self)
+        let idUser = payload.userId
+        
+        guard let user = try await QuestionFavorite.find(idUser, on : req.db) else {
+            throw Abort(.notFound)
+        }
+        
+        guard let idUser = user.id else {
+            throw Abort(.notFound)
+        }
+        
+//        try await questionFavorite.save(on: req.db)
+        return .accepted
     }
     
     @Sendable func delete(req: Request) async throws -> HTTPStatus {
