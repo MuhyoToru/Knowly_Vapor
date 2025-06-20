@@ -1,11 +1,3 @@
-//
-//  TodoController 2.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 05/03/2025.
-//
-
-
 import Fluent
 import Vapor
 import JWT
@@ -23,7 +15,6 @@ struct UserController: RouteCollection {
         protectedRoutes.get(":userID", use: self.delete)
         protectedRoutes.post("updateInfos", use: self.updateInfos)
         protectedRoutes.post("updatePassword", use: self.updatePassword)
-        protectedRoutes.post("addQuestionFav", ":questionID", use: self.addQuestionFav)
     }
 
     @Sendable func index(req: Request) async throws -> [UserShortDTO] {
@@ -118,31 +109,6 @@ struct UserController: RouteCollection {
         user.password = try Bcrypt.hash(user.password)
         
         try await user.save(on: req.db)
-        return .accepted
-    }
-    
-    @Sendable func addQuestionFav(req: Request) async throws -> HTTPStatus {
-        guard let question = try await Question.find(req.parameters.get("questionID"), on: req.db) else {
-            throw Abort(.notFound)
-        }
-        
-        let payload = try req.auth.require(UserPayload.self)
-        
-        guard let user = try await User.find(payload.userId, on : req.db) else {
-            throw Abort(.notFound)
-        }
-        
-        guard let idUser = user.id else {
-            throw Abort(.notFound)
-        }
-        
-        guard let idQuestion = question.id else {
-            throw Abort(.notFound)
-        }
-        
-        let questionFavorite = QuestionFavorite(idUser: idUser, idQuestion: idQuestion)
-        
-        try await questionFavorite.save(on: req.db)
         return .accepted
     }
 }

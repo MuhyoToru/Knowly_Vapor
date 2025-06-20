@@ -1,10 +1,3 @@
-//
-//  UserShortDTO.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 06/03/2025.
-//
-
 import Fluent
 import Vapor
 

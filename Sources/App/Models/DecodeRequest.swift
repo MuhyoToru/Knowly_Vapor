@@ -1,11 +1,3 @@
-//
-//  DecodeRequest.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 20/03/2025.
-//
-
-
 import Vapor
 import JWTDecode
 

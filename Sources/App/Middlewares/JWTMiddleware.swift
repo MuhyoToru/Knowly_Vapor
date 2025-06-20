@@ -1,10 +1,3 @@
-//
-//  JWTMiddleware.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 05/03/2025.
-//
-
 import Vapor
 import JWT
 

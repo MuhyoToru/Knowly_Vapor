@@ -1,10 +1,3 @@
-//
-//  QuestionModel.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 05/03/2025.
-//
-
 import Fluent
 import Vapor
 
@@ -56,7 +49,8 @@ final class Question: Model, @unchecked Sendable {
         let questionDifficulty = try await QuestionDifficulty.find(self.idQuestionDifficulty, on: db)
         let questionTheme = try await QuestionTheme.find(self.idQuestionTheme, on: db)
         let user = try await User.find(self.idUser, on: db)
-        
+        let numberFavorites = try await QuestionFavorite.query(on: db).filter(\.$idQuestion == self.id ?? UUID()).count()
+
         guard let questionDifficulty = questionDifficulty, let questionTheme = questionTheme, let user = user else {
             throw Abort(.notFound, reason: "Relations non trouvées")
         }
@@ -65,7 +59,7 @@ final class Question: Model, @unchecked Sendable {
             id: self.id ?? UUID(),
             statement: self.statement,
             response: self.response,
-            numberFavorites: 0,
+            numberFavorites: numberFavorites,
             creationDate: self.creationDate ?? Date(),
             nextResponseDate: nil,
             streak: nil,
