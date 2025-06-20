@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost
--- Généré le : mer. 14 mai 2025 à 11:10
+-- Généré le : ven. 20 juin 2025 à 17:00
 -- Version du serveur : 10.4.28-MariaDB
--- Version de PHP : 8.0.28
+-- Version de PHP : 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,22 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `knowly_db`
 --
-
-DELIMITER $$
---
--- Procédures
---
-CREATE DEFINER=`root`@`localhost` PROCEDURE `selectFavQuestions` (IN `p_id_user` VARCHAR(100))   BEGIN
-    SELECT questions.*, question_favorites.next_response_date, question_favorites.streak FROM questions
-    JOIN question_favorites ON questions.id = question_favorites.id_question
-    WHERE question_favorites.id_user = UNHEX(REPLACE(p_id_user, '-', ''));
-END$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `selectQuestions` ()   BEGIN
-    SELECT * FROM questions;
-END$$
-
-DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -83,7 +67,7 @@ INSERT INTO `questions` (`id`, `statement`, `response`, `is_shared`, `creation_d
 (0x07d3ee1c7b4a4360922a64679de7f2e7, 'Combien y a t-il de planète dans le système solaire ?', '8', 1, '2025-04-17', 0, 0x34e8d0e7fa6c44d690103c738ae8ad06, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x4fd03bc274be448ab1c4927a91e1c19b),
 (0x39178a4630a311f0bba202bd5dc36ec7, 'Quelle est la capitale de la France ?', 'Paris', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xba2ab4e0ee584c6bab5ea390de9fee96),
 (0x3917d56e30a311f0bba202bd5dc36ec7, 'Combien de continents existe-t-il ?', '7', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xd96a74e2f95a4e2285123545778edfc9, 0xba2ab4e0ee584c6bab5ea390de9fee96),
-(0x3917d88e30a311f0bba202bd5dc36ec7, 'Quel est l’élément chimique H ?', 'Hydrogène', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xfb10adb979994bc893a0eb0347534ead),
+(0x3917d88e30a311f0bba202bd5dc36ec7, 'Quel est l’élément chimique He ?', 'Helium', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xfb10adb979994bc893a0eb0347534ead),
 (0x3917d99c30a311f0bba202bd5dc36ec7, 'Quel est le résultat de 5x5 ?', '25', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0x590b4289ae1e41a089b8a150bb6e4ea3),
 (0x3917f65230a311f0bba202bd5dc36ec7, 'Qui a écrit \"Le Cid\" ?', 'Corneille', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xd96a74e2f95a4e2285123545778edfc9, 0x7039ae7b101b4e4caf774ab23ada853a),
 (0x3917fe4030a311f0bba202bd5dc36ec7, 'Quel est le pays d’origine du mot \"Ketchup\" ?', 'Chine', 1, '2025-05-14', 0, 0x31a16d369ea0441980079aba874691f8, 0xc0dfbfd94f694604a1eb38c6f6fa10a3, 0xbc2f5f7128c942c0b07c263245569ef9),
@@ -161,16 +145,16 @@ CREATE TABLE `question_favorites` (
 --
 
 INSERT INTO `question_favorites` (`id`, `streak`, `next_response_date`, `id_user`, `id_question`) VALUES
-(0x3917a21030a311f0bba202bd5dc36ec7, 1, '2025-05-14', 0x31a16d369ea0441980079aba874691f8, 0x39178a4630a311f0bba202bd5dc36ec7),
-(0x3917d7c630a311f0bba202bd5dc36ec7, 2, '2025-05-16', 0x31a16d369ea0441980079aba874691f8, 0x3917d56e30a311f0bba202bd5dc36ec7),
-(0x3917d92e30a311f0bba202bd5dc36ec7, 0, '2025-05-13', 0x31a16d369ea0441980079aba874691f8, 0x3917d88e30a311f0bba202bd5dc36ec7),
-(0x3917da1e30a311f0bba202bd5dc36ec7, 3, '2025-05-17', 0x31a16d369ea0441980079aba874691f8, 0x3917d99c30a311f0bba202bd5dc36ec7),
-(0x3917fd1e30a311f0bba202bd5dc36ec7, 1, '2025-05-12', 0x31a16d369ea0441980079aba874691f8, 0x3917f65230a311f0bba202bd5dc36ec7),
-(0x3917ff1c30a311f0bba202bd5dc36ec7, 4, '2025-05-18', 0x31a16d369ea0441980079aba874691f8, 0x3917fe4030a311f0bba202bd5dc36ec7),
-(0x3918001630a311f0bba202bd5dc36ec7, 0, '2025-05-11', 0x31a16d369ea0441980079aba874691f8, 0x3917ff8a30a311f0bba202bd5dc36ec7),
-(0x391800e830a311f0bba202bd5dc36ec7, 2, '2025-05-19', 0x31a16d369ea0441980079aba874691f8, 0x3918006630a311f0bba202bd5dc36ec7),
-(0x391801b030a311f0bba202bd5dc36ec7, 1, '2025-05-15', 0x31a16d369ea0441980079aba874691f8, 0x3918013830a311f0bba202bd5dc36ec7),
-(0x3918027830a311f0bba202bd5dc36ec7, 2, '2025-05-20', 0x31a16d369ea0441980079aba874691f8, 0x3918020030a311f0bba202bd5dc36ec7),
+(0x3917a21030a311f0bba202bd5dc36ec7, 2, '2025-06-23', 0x31a16d369ea0441980079aba874691f8, 0x39178a4630a311f0bba202bd5dc36ec7),
+(0x3917d7c630a311f0bba202bd5dc36ec7, 0, '2025-06-21', 0x31a16d369ea0441980079aba874691f8, 0x3917d56e30a311f0bba202bd5dc36ec7),
+(0x3917d92e30a311f0bba202bd5dc36ec7, 1, '2025-06-22', 0x31a16d369ea0441980079aba874691f8, 0x3917d88e30a311f0bba202bd5dc36ec7),
+(0x3917da1e30a311f0bba202bd5dc36ec7, 4, '2025-06-25', 0x31a16d369ea0441980079aba874691f8, 0x3917d99c30a311f0bba202bd5dc36ec7),
+(0x3917fd1e30a311f0bba202bd5dc36ec7, 0, '2025-06-21', 0x31a16d369ea0441980079aba874691f8, 0x3917f65230a311f0bba202bd5dc36ec7),
+(0x3917ff1c30a311f0bba202bd5dc36ec7, 5, '2025-06-26', 0x31a16d369ea0441980079aba874691f8, 0x3917fe4030a311f0bba202bd5dc36ec7),
+(0x3918001630a311f0bba202bd5dc36ec7, 1, '2025-06-22', 0x31a16d369ea0441980079aba874691f8, 0x3917ff8a30a311f0bba202bd5dc36ec7),
+(0x391800e830a311f0bba202bd5dc36ec7, 0, '2025-06-21', 0x31a16d369ea0441980079aba874691f8, 0x3918006630a311f0bba202bd5dc36ec7),
+(0x391801b030a311f0bba202bd5dc36ec7, 0, '2025-06-21', 0x31a16d369ea0441980079aba874691f8, 0x3918013830a311f0bba202bd5dc36ec7),
+(0x3918027830a311f0bba202bd5dc36ec7, 3, '2025-06-24', 0x31a16d369ea0441980079aba874691f8, 0x3918020030a311f0bba202bd5dc36ec7),
 (0x3918036830a311f0bba202bd5dc36ec7, 0, '2025-05-13', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x391802c830a311f0bba202bd5dc36ec7),
 (0x3918043a30a311f0bba202bd5dc36ec7, 3, '2025-05-17', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x391803c230a311f0bba202bd5dc36ec7),
 (0x391804f830a311f0bba202bd5dc36ec7, 4, '2025-05-18', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x3918048030a311f0bba202bd5dc36ec7),
@@ -181,9 +165,10 @@ INSERT INTO `question_favorites` (`id`, `streak`, `next_response_date`, `id_user
 (0x391808f430a311f0bba202bd5dc36ec7, 0, '2025-05-11', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x3918087c30a311f0bba202bd5dc36ec7),
 (0x391809c630a311f0bba202bd5dc36ec7, 2, '2025-05-15', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x3918093a30a311f0bba202bd5dc36ec7),
 (0x39180a8e30a311f0bba202bd5dc36ec7, 1, '2025-05-16', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x39180a1630a311f0bba202bd5dc36ec7),
-(0x4e2a10b8e9a447caa9a4ada65bd1ecca, 0, '2025-04-11', 0x31a16d369ea0441980079aba874691f8, 0xbe9779229d7544b7889cae7313b7d9d7),
+(0x4e2a10b8e9a447caa9a4ada65bd1ecca, 1, '2025-06-22', 0x31a16d369ea0441980079aba874691f8, 0xbe9779229d7544b7889cae7313b7d9d7),
+(0x53b4987a0c884a58a3cde2f31bc0df66, 1, '2025-06-22', 0x31a16d369ea0441980079aba874691f8, 0x3918054830a311f0bba202bd5dc36ec7),
 (0xdfcb4d0a1b6d11f0bba202bd5dc36ec7, 1, '2025-04-17', 0x34e8d0e7fa6c44d690103c738ae8ad06, 0x07d3ee1c7b4a4360922a64679de7f2e7),
-(0xffa094e5fe384a1fbb5d5cd4db5366b3, 6, '2025-04-18', 0x31a16d369ea0441980079aba874691f8, 0xa9dee7963d7c48d4bded17be8a48d75e);
+(0xffa094e5fe384a1fbb5d5cd4db5366b3, 7, '2025-06-28', 0x31a16d369ea0441980079aba874691f8, 0xa9dee7963d7c48d4bded17be8a48d75e);
 
 -- --------------------------------------------------------
 
@@ -271,7 +256,9 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `is_deleted`, `date_creation_account`) VALUES
 (0x31a16d369ea0441980079aba874691f8, 'Louis', 'louis@test.com', '$2b$12$T9WYGXmDoRI6Hzpz9RnrV.NPMEIuTIVpuq.FM.f7A0Epxq9i6t8dm', 0, '2025-03-20'),
 (0x34e8d0e7fa6c44d690103c738ae8ad06, 'random', 'random@test.com', '$2b$12$uMl4SByz5Z.RwewEY/zzeurSHVUQwHba1U6D/Nex7qlY77dCHK8W2', 0, '2025-04-17'),
-(0x78867977678d4de7a9d75576aca2bf93, 'Pierre', 'pierre@test.com', '$2b$12$MjpLdtRA1ah3WhGZqQXDk.RrZ/WSy6t3toY0.mEWfhn8a2pmW40gm', 1, '2025-03-06');
+(0x78867977678d4de7a9d75576aca2bf93, 'Pierre', 'pierre@test.com', '$2b$12$MjpLdtRA1ah3WhGZqQXDk.RrZ/WSy6t3toY0.mEWfhn8a2pmW40gm', 1, '2025-03-06'),
+(0xc511eb6142f54add8cec0e9216c47e3a, 'Pierre', 'pierre@gmail.com', '$2b$12$.bDAulOgrcKQLVSBJP8ZUOe7rNjWGt0dKyaQjgz1j3Nz0YJ32ENJm', 0, '2025-06-20'),
+(0xea9df31b2b414fbf995fab179acea023, 'Mathilde', 'mathilde@gmail.com', '$2b$12$74CCfv2wKqwbBWzbXBwPAe1PoSwGy9wbqkh2uLYItHU81kts6MYp6', 0, '2025-06-20');
 
 -- --------------------------------------------------------
 
