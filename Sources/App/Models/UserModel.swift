@@ -33,13 +33,18 @@ final class User: Model, @unchecked Sendable {
         self.dateCreationAccount = dateCreationAccount
     }
     
-    func toDTO() -> UserDTO {
+    func toDTO(on db: Database) async throws -> UserDTO {
+        let numberQuestionsCreated = try await Question.query(on: db).filter(\.$idUser == self.id ?? UUID()).count()
+        let QuestionFavoriteWithBestStreak = try await QuestionFavorite.query(on: db).filter(\.$idUser == self.id ?? UUID()).sort(\.$bestStreak, .descending).first()
+        
         return UserDTO(
             id: self.id ?? UUID(),
             username: self.username,
             email: self.email,
             dateCreationAccount: self.dateCreationAccount ?? Date.now,
-            questionFavorites: []
+            questionFavorites: [],
+            numberQuestionsCreated: numberQuestionsCreated,
+            bestStreak: QuestionFavoriteWithBestStreak?.bestStreak ?? 0
         )
     }
     

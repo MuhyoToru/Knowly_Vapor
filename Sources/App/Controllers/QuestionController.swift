@@ -267,6 +267,9 @@ struct QuestionController: RouteCollection {
         if addOrSubstract == "add" {
             questionFavoriteToUpdate.streak += 1
             questionFavoriteToUpdate.nextResponseDate = Date().addingTimeInterval(TimeInterval(dayTimeInterval * (questionFavoriteToUpdate.streak + 1)))
+            if questionFavoriteToUpdate.bestStreak <= questionFavoriteToUpdate.streak {
+                questionFavoriteToUpdate.bestStreak = questionFavoriteToUpdate.streak
+            }
         } else if addOrSubstract == "substract" {
             questionFavoriteToUpdate.streak = 0
             questionFavoriteToUpdate.nextResponseDate = Date().addingTimeInterval(TimeInterval(dayTimeInterval))

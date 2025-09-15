@@ -59,7 +59,7 @@ struct UserController: RouteCollection {
             throw Abort(.notFound)
         }
         
-        return user.toDTO()
+        return try await user.toDTO(on: req.db)
     }
     
     @Sendable func login(req: Request) async throws -> String {
