@@ -1,12 +1,29 @@
 import Fluent
 import Vapor
 
-struct UserShortDTO: Content {
-    var id: UUID
-    var username: String
-    var dateCreationAccount: Date
+public struct UserShortDTO: Content {
+    public var id: UUID
+    public var username: String
+    public var dateCreationAccount: Date
     
-    func toModel() -> User {
-        return User(id: self.id, username: self.username, email: "No Email", password: "No Password", isDeleted: false, dateCreationAccount: Date.now)
+    public init(
+        id: UUID,
+        username: String,
+        dateCreationAccount: Date
+    ) {
+        self.id = id
+        self.username = username
+        self.dateCreationAccount = dateCreationAccount
+    }
+    
+    public func toModel() -> User {
+        return User(
+            id: self.id,
+            username: self.username,
+            email: "No Email",
+            password: "No Password",
+            isDeleted: false,
+            dateCreationAccount: Date.now
+        )
     }
 }

@@ -1,30 +1,37 @@
 import Foundation
 import Fluent
 
-final class User: Model, @unchecked Sendable {
-    static let schema = "users"
+final public class User: Model, @unchecked Sendable {
+    public static let schema = "users"
     
     @ID(key: .id)
-    var id: UUID?
+    public var id: UUID?
 
     @Field(key: "username")
-    var username: String
+    public var username: String
     
     @Field(key: "email")
-    var email: String
+    public var email: String
     
     @Field(key: "password")
-    var password: String
+    public var password: String
     
     @Field(key: "is_deleted")
-    var isDeleted: Bool?
+    public var isDeleted: Bool?
     
     @Field(key: "date_creation_account")
-    var dateCreationAccount: Date?
+    public var dateCreationAccount: Date?
 
-    init() { }
+    public init() {}
 
-    init(id: UUID? = nil, username: String, email: String, password: String, isDeleted: Bool, dateCreationAccount: Date) {
+    public init(
+        id: UUID? = nil,
+        username: String,
+        email: String,
+        password: String,
+        isDeleted: Bool,
+        dateCreationAccount: Date
+    ) {
         self.id = id ?? UUID()
         self.username = username
         self.email = email
@@ -33,7 +40,7 @@ final class User: Model, @unchecked Sendable {
         self.dateCreationAccount = dateCreationAccount
     }
     
-    func toDTO(on db: Database) async throws -> UserDTO {
+    public func toDTO(on db: Database) async throws -> UserDTO {
         let numberQuestionsCreated = try await Question.query(on: db).filter(\.$idUser == self.id ?? UUID()).count()
         let QuestionFavoriteWithBestStreak = try await QuestionFavorite.query(on: db).filter(\.$idUser == self.id ?? UUID()).sort(\.$bestStreak, .descending).first()
         
@@ -48,7 +55,7 @@ final class User: Model, @unchecked Sendable {
         )
     }
     
-    func toShortDTO() -> UserShortDTO {
+    public func toShortDTO() -> UserShortDTO {
         return UserShortDTO(
             id: self.id ?? UUID(),
             username: self.username,

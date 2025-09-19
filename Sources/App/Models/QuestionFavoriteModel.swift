@@ -1,30 +1,34 @@
 import Vapor
 import Fluent
 
-final class QuestionFavorite: Model, Content, @unchecked Sendable {
-    static let schema = "question_favorites"
+final public class QuestionFavorite: Model, Content, @unchecked Sendable {
+    public static let schema = "question_favorites"
     
     @ID(key: .id)
-    var id: UUID?
+    public var id: UUID?
 
     @Field(key: "streak")
-    var streak: Int
+    public var streak: Int
     
     @Field(key: "bestStreak")
-    var bestStreak: Int
+    public var bestStreak: Int
     
     @Field(key: "next_response_date")
-    var nextResponseDate: Date
+    public var nextResponseDate: Date
     
     @Field(key: "id_user")
-    var idUser: UUID
+    public var idUser: UUID
     
     @Field(key: "id_question")
-    var idQuestion: UUID
+    public var idQuestion: UUID
 
-    init() { }
+    public init() {}
 
-    init(id: UUID? = nil, idUser: UUID, idQuestion: UUID) {
+    public init(
+        id: UUID? = nil,
+        idUser: UUID,
+        idQuestion: UUID
+    ) {
         self.id = id
         self.streak = 0
         self.bestStreak = self.streak

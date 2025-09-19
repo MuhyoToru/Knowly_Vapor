@@ -1,21 +1,25 @@
 import Fluent
 import Vapor
 
-final class Report: Model, Content, @unchecked Sendable {
-    static let schema = "reports"
+final public class Report: Model, Content, @unchecked Sendable {
+    public static let schema = "reports"
     
     @ID(key: .id)
-    var id: UUID?
+    public var id: UUID?
 
     @Field(key: "more_details")
-    var moreDetails: String
+    public var moreDetails: String
     
     @Field(key: "creation_date")
-    var creationDate: Date
+    public var creationDate: Date
 
-    init() { }
+    public init() {}
 
-    init(id: UUID? = nil, moreDetails: String, creationDate: Date) {
+    public init(
+        id: UUID? = nil,
+        moreDetails: String,
+        creationDate: Date
+    ) {
         self.id = id ?? UUID()
         self.moreDetails = moreDetails
         self.creationDate = creationDate

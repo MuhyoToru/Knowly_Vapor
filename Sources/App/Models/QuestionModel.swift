@@ -1,39 +1,49 @@
 import Fluent
 import Vapor
 
-final class Question: Model, @unchecked Sendable {
-    static let schema = "questions"
+final public class Question: Model, @unchecked Sendable {
+    public static let schema = "questions"
     
     @ID(key: .id)
-    var id: UUID?
+    public var id: UUID?
     
     @Field(key: "statement")
-    var statement: String
+    public var statement: String
     
     @Field(key: "response")
-    var response: String
+    public var response: String
     
     @Field(key: "creation_date")
-    var creationDate: Date?
+    public var creationDate: Date?
     
     @Field(key: "is_deleted")
-    var isDeleted: Bool
+    public var isDeleted: Bool
     
     @Field(key: "is_shared")
-    var isShared: Bool
+    public var isShared: Bool
     
     @Field(key: "id_user")
-    var idUser: UUID
+    public var idUser: UUID
     
     @Field(key: "id_question_difficulty")
-    var idQuestionDifficulty: UUID
+    public var idQuestionDifficulty: UUID
     
     @Field(key: "id_question_theme")
-    var idQuestionTheme: UUID
+    public var idQuestionTheme: UUID
     
-    init() { }
+    public init() {}
     
-    init(id: UUID? = nil, statement: String, response: String, creationDate: Date? = nil, isDeleted: Bool, isShared: Bool, idUser : UUID, idQuestionDifficulty: UUID, idQuestionTheme: UUID) {
+    public init(
+        id: UUID? = nil,
+        statement: String,
+        response: String,
+        creationDate: Date? = nil,
+        isDeleted: Bool,
+        isShared: Bool,
+        idUser : UUID,
+        idQuestionDifficulty: UUID,
+        idQuestionTheme: UUID
+    ) {
         self.id = id ?? UUID()
         self.statement = statement
         self.response = response
@@ -45,7 +55,7 @@ final class Question: Model, @unchecked Sendable {
         self.idQuestionTheme = idQuestionTheme
     }
     
-    func toDTO(on db: Database) async throws -> QuestionDTO {
+    public func toDTO(on db: Database) async throws -> QuestionDTO {
         let questionDifficulty = try await QuestionDifficulty.find(self.idQuestionDifficulty, on: db)
         let questionTheme = try await QuestionTheme.find(self.idQuestionTheme, on: db)
         let user = try await User.find(self.idUser, on: db)

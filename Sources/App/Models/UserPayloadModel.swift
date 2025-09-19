@@ -2,17 +2,18 @@ import Foundation
 import Vapor
 import JWT
 
-struct UserPayload: Authenticatable, JWTPayload {
-    // Token Data
-    var userId: UUID
-    var expiration: Date
+public struct UserPayload: Authenticatable, JWTPayload {
+    public var userId: UUID
+    public var expiration: Date
     
-    init(with user: User) throws {
+    public init(
+        with user: User
+    ) throws {
         self.userId = try user.requireID()
         self.expiration = Date().addingTimeInterval(60 * 60 * 24 * 30)
     }
     
-    func verify(using signer: JWTSigner) throws {
+    public func verify(using signer: JWTSigner) throws {
         if self.expiration < Date() {
             throw JWTError.invalidJWK
         }

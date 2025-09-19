@@ -1,23 +1,26 @@
 import Vapor
 import Fluent
 
-final class QuestionTheme: Model, Content, @unchecked Sendable {
-    static let schema = "question_themes"
+final public class QuestionTheme: Model, Content, @unchecked Sendable {
+    public static let schema = "question_themes"
     
     @ID(key: .id)
-    var id: UUID?
+    public var id: UUID?
 
     @Field(key: "name")
-    var name: String
+    public var name: String
 
-    init() { }
+    public init() { }
 
-    init(id: UUID? = nil, name: String) {
+    public init(
+        id: UUID? = nil,
+        name: String
+    ) {
         self.id = id ?? UUID()
         self.name = name
     }
     
-    func toDTO() -> QuestionThemeDTO {
+    public func toDTO() -> QuestionThemeDTO {
         return QuestionThemeDTO(
             id: self.id ?? UUID(),
             name: self.name
