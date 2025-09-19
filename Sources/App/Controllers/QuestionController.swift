@@ -9,6 +9,7 @@ struct QuestionController: RouteCollection {
         let protectedRoutes = questions.grouped(JWTMiddleware())
 
         protectedRoutes.get("communityQuestions", use: self.getCommunityQuestions)
+        protectedRoutes.get("communityQuestions/filter", use: self.getCommunityQuestionsFiltered)
         protectedRoutes.get("favQuestions", use: self.getFavQuestions)
         protectedRoutes.get("userQuestions", use: self.getUserQuestions)
         protectedRoutes.get("todayQuestions", use: self.getTodayQuestions)
@@ -50,6 +51,13 @@ struct QuestionController: RouteCollection {
         throw Abort(.internalServerError, reason: "La base de données n'est pas un SQLDatabase")
     }
 
+    @Sendable func getCommunityQuestionsFiltered(req: Request) async throws -> [QuestionDTO] {
+        let questions = try await getCommunityQuestions(req: req)
+        
+        let filteredQuestions = questions
+        
+        return filteredQuestions
+    }
 
     @Sendable func getFavQuestions(req: Request) async throws -> [QuestionDTO] {
         let idUser = try await DecodeRequest().getIdFromJWT(req: req)
