@@ -2,6 +2,8 @@ import NIOSSL
 import Fluent
 import FluentMySQLDriver
 import Vapor
+import JWT
+import Gatekeeper
 
 // configures your application
 public func configure(_ app: Application) async throws {
@@ -16,6 +18,24 @@ public func configure(_ app: Application) async throws {
         database: Environment.get("DATABASE_NAME") ?? "knowly_db"
     ), as: .mysql)
 
+    let fileMiddleware = FileMiddleware(publicDirectory: app.directory.publicDirectory)
+    app.middleware.use(fileMiddleware)
+
+    let corsConfiguration = CORSMiddleware.Configuration(
+    allowedOrigin : .all,
+    allowedMethods: [.GET, .POST, .PUT, .DELETE, .OPTIONS],
+    allowedHeaders: [.accept, .authorization, .contentType, .origin],
+    cacheExpiration: 800
+    )
+    
+    let corsMiddleware = CORSMiddleware(configuration: corsConfiguration)
+    
+    app.caches.use(.memory)
+    app.gatekeeper.config = .init(maxRequests: 500, per: .minute)
+    
+    app.middleware.use(GatekeeperMiddleware())
+    app.middleware.use(corsMiddleware)
+    
     // register routes
     try routes(app)
 }

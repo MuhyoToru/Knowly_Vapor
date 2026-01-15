@@ -1,11 +1,3 @@
-//
-//  QuestionThemeController 2.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 05/03/2025.
-//
-
-
 import Fluent
 import Vapor
 
@@ -20,21 +12,18 @@ struct QuestionDifficultyController: RouteCollection {
         }
     }
 
-    @Sendable
-    func index(req: Request) async throws -> [QuestionDifficulty] {
-        try await QuestionDifficulty.query(on: req.db).all()//.map { $0.toDTO() }
+    @Sendable func index(req: Request) async throws -> [QuestionDifficulty] {
+        try await QuestionDifficulty.query(on: req.db).all()
     }
 
-    @Sendable
-    func create(req: Request) async throws -> QuestionDifficulty {
-        let questionDifficulty = try req.content.decode(QuestionDifficulty.self)//.toModel()
+    @Sendable func create(req: Request) async throws -> QuestionDifficulty {
+        let questionDifficulty = try req.content.decode(QuestionDifficulty.self)
 
         try await questionDifficulty.save(on: req.db)
-        return questionDifficulty//.toDTO()
+        return questionDifficulty
     }
 
-    @Sendable
-    func delete(req: Request) async throws -> HTTPStatus {
+    @Sendable func delete(req: Request) async throws -> HTTPStatus {
         guard let questionDifficulty = try await QuestionDifficulty.find(req.parameters.get("questionDifficultyID"), on: req.db) else {
             throw Abort(.notFound)
         }

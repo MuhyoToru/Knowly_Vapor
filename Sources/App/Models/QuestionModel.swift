@@ -1,50 +1,82 @@
-//
-//  QuestionModel.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 05/03/2025.
-//
-
-import Foundation
 import Fluent
+import Vapor
 
-final class Question: Model, @unchecked Sendable {
-    static let schema = "questions"
+final public class Question: Model, @unchecked Sendable {
+    public static let schema = "questions"
     
     @ID(key: .id)
-    var id: UUID?
-
+    public var id: UUID?
+    
     @Field(key: "statement")
-    var statement: String
+    public var statement: String
     
     @Field(key: "response")
-    var response: String
+    public var response: String
     
     @Field(key: "creation_date")
-    var creationDate: Date?
+    public var creationDate: Date?
     
     @Field(key: "is_deleted")
-    var isDeleted: Bool
+    public var isDeleted: Bool
     
     @Field(key: "is_shared")
-    var isShared: Bool
-
-    init() { }
-
-    init(id: UUID? = nil, statement: String, response: String, creationDate: Date? = nil, isDeleted: Bool, isShared: Bool) {
-        self.id = id
+    public var isShared: Bool
+    
+    @Field(key: "id_user")
+    public var idUser: UUID
+    
+    @Field(key: "id_question_difficulty")
+    public var idQuestionDifficulty: UUID
+    
+    @Field(key: "id_question_theme")
+    public var idQuestionTheme: UUID
+    
+    public init() {}
+    
+    public init(
+        id: UUID? = nil,
+        statement: String,
+        response: String,
+        creationDate: Date? = nil,
+        isDeleted: Bool,
+        isShared: Bool,
+        idUser : UUID,
+        idQuestionDifficulty: UUID,
+        idQuestionTheme: UUID
+    ) {
+        self.id = id ?? UUID()
         self.statement = statement
         self.response = response
         self.creationDate = creationDate
         self.isDeleted = isDeleted
         self.isShared = isShared
+        self.idUser = idUser
+        self.idQuestionDifficulty = idQuestionDifficulty
+        self.idQuestionTheme = idQuestionTheme
     }
     
-    func toDTO() -> QuestionDTO {
-//        .init(
-//            id: self.id,
-//            title: self.$title.value
-//        )
-        return QuestionDTO(id: self.id, statement: self.statement, response: self.response, creationDate: self.creationDate ?? Date.now, isShared: self.isShared)
+    public func toDTO(on db: Database) async throws -> QuestionDTO {
+        let questionDifficulty = try await QuestionDifficulty.find(self.idQuestionDifficulty, on: db)
+        let questionTheme = try await QuestionTheme.find(self.idQuestionTheme, on: db)
+        let user = try await User.find(self.idUser, on: db)
+        let numberFavorites = try await QuestionFavorite.query(on: db).filter(\.$idQuestion == self.id ?? UUID()).count()
+
+        guard let questionDifficulty = questionDifficulty, let questionTheme = questionTheme, let user = user else {
+            throw Abort(.notFound, reason: "Relations non trouvées")
+        }
+        
+        return QuestionDTO(
+            id: self.id ?? UUID(),
+            statement: self.statement,
+            response: self.response,
+            numberFavorites: numberFavorites,
+            creationDate: self.creationDate ?? Date(),
+            nextResponseDate: nil,
+            streak: nil,
+            isShared: self.isShared,
+            questionDifficulty: questionDifficulty.toDTO(),
+            questionTheme: questionTheme.toDTO(),
+            user: user.toShortDTO()
+        )
     }
 }

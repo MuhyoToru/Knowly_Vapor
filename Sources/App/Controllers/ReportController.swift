@@ -1,11 +1,3 @@
-//
-//  QuestionController 2.swift
-//  Knowly_Vapor
-//
-//  Created by Pierre Cilluffo on 05/03/2025.
-//
-
-
 import Fluent
 import Vapor
 
@@ -20,21 +12,18 @@ struct ReportController: RouteCollection {
         }
     }
 
-    @Sendable
-    func index(req: Request) async throws -> [Report] {
-        try await Report.query(on: req.db).all()//.map { $0.toDTO() }
+    @Sendable func index(req: Request) async throws -> [Report] {
+        try await Report.query(on: req.db).all()
     }
 
-    @Sendable
-    func create(req: Request) async throws -> Report {
-        let report = try req.content.decode(Report.self)//.toModel()
+    @Sendable func create(req: Request) async throws -> Report {
+        let report = try req.content.decode(Report.self)
 
         try await report.save(on: req.db)
-        return report//.toDTO()
+        return report
     }
 
-    @Sendable
-    func delete(req: Request) async throws -> HTTPStatus {
+    @Sendable func delete(req: Request) async throws -> HTTPStatus {
         guard let report = try await Report.find(req.parameters.get("reportID"), on: req.db) else {
             throw Abort(.notFound)
         }
